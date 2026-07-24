@@ -1,0 +1,15 @@
+Evaluation of Recovery Mechanisms:
+
+Undo History: This is stored in RAM. If the system crashes, RAM is cleared, meaning standard undo history is completely lost and cannot be used for crash recovery.
+
+Registers: Like undo history, copied and yanked text stored in registers resides in volatile memory and is lost during a system crash.
+
+Backup Files (e.g., filename~): vi can be configured to save a backup of the original file before you start editing. However, it does not save your unsaved, ongoing edits.
+
+Auto-recovery / Swap Files (.filename.swp): When you open a file in vi, it automatically creates a hidden swap file on the hard drive. As you make edits, vi periodically writes these changes to the swap file, even before you formally save the main file.
+
+Proposed Reliable Recovery Strategy:
+The most reliable strategy following a system crash is utilizing Swap Files.
+
+Justification:
+Swap files are explicitly designed by the vi/vim architecture for disaster recovery. Because the .swp file is written to non-volatile disk storage rather than volatile RAM, it survives sudden power losses and system crashes. Upon rebooting, the developer simply needs to run vi -r filename (the recover flag). The editor will detect the orphaned swap file, read the uncommitted keystrokes and data chunks stored within it, and restore the critical configuration file to its exact state mere moments before the crash occurred.

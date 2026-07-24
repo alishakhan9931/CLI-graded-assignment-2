@@ -1,0 +1,6 @@
+Processing Submissions...
+Duplicate found: submissions/file2.txt
+--- Final Report ---
+Total files processed: 2
+Unique files backed up: 1
+Duplicate files skipped: 1
